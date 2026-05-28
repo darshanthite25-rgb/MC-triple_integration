@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MC_project - Triple Integration Virtual Lab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        /* Sidebar Styling */
+        nav {
+            width: 260px;
+            background-color: #1e293b;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+
+        nav .logo {
+            padding: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            background-color: #0f172a;
+            text-align: center;
+            border-bottom: 2px solid #3b82f6;
+        }
+
+        nav ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        nav ul li {
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        nav ul li:hover, nav ul li.active {
+            background-color: #334155;
+            border-left: 4px solid #3b82f6;
+            color: #3b82f6;
+        }
+
+        /* Content Area Styling */
+        main {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .slide {
+            display: none;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #1e293b;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        p, li {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        /* Formula Styling */
+        .formula-box {
+            background-color: #f8fafc;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            color: #047857;
+            overflow-x: auto;
+        }
+
+        /* Interactive Simulation Component */
+        .sim-container {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .sim-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .control-group label {
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .control-group input {
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .sim-btn {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .sim-btn:hover {
+            background-color: #2563eb;
+        }
+
+        .sim-output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        /* Form Controls for Feedback & Assignment */
+        .quiz-option {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .quiz-option input {
+            margin-right: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MC_project</div>
+        <ul>
+            <li class="nav-item active" onclick="showSlide('aim')">Aim</li>
+            <li class="nav-item" onclick="showSlide('theory')">Theory</li>
+            <li class="nav-item" onclick="showSlide('procedure')">Procedure</li>
+            <li class="nav-item" onclick="showSlide('simulation')">Simulation</li>
+            <li class="nav-item" onclick="showSlide('observations')">Observations</li>
+            <li class="nav-item" onclick="showSlide('assignment')">Assignment</li>
+            <li class="nav-item" onclick="showSlide('references')">References</li>
+            <li class="nav-item" onclick="showSlide('feedback')">Feedback</li>
+        </ul>
+    </nav>
+
+    <main>
+        
+        <div id="aim" class="slide active">
+            <h2>Aim</h2>
+            <p>To understand the concept, geometric significance, and mathematical formulation of Triple Integration over bounded three-dimensional regions.</p>
+            <p><strong>Objectives:</strong></p>
+            <ul>
+                <li>To evaluate triple integrals over rectangular boxes and general solid regions.</li>
+                <li>To compute the volume of 3D bounded geometric objects using triple integration.</li>
+                <li>To understand the change of variables using Cylindrical and Spherical coordinate systems.</li>
+            </ul>
+        </div>
+
+        <div id="theory" class="slide">
+            <h2>Theory</h2>
+            <p>A triple integral extends the concept of a double integral to three dimensions. If <em>f(x, y, z)</em> is a continuous function defined on a bounded solid region <em>V</em> in ℝ³, then the triple integral of <em>f</em> over <em>V</em> is represented as:</p>
+            
+            <div class="formula-box">
+                ∭<sub>V</sub> f(x, y, z) dV = ∭<sub>V</sub> f(x, y, z) dx dy dz
+            </div>
+
+            <p><strong>1. Volume Computation:</strong> If the function <em>f(x, y, z) = 1</em>, the triple integral evaluates exactly to the geometric volume of the solid region <em>V</em>:</p>
+            <div class="formula-box">
+                Volume (V) = int<sub>a</sub><sup>b</sup> int<sub>g₁(x)</sub><sup>g₂(x)</sup> int<sub>h₁(x,y)</sub><sup>h₂(x,y)</sup> dz dy dx
+            </div>
+
+            <p><strong>2. Cylindrical Coordinates:</strong> Useful for regions symmetric about a z-axis. Where: 
+            <br>x = r cos(θ), y = r sin(θ), z = z, and the differential volume is <strong>dV = r dz dr dθ</strong>.</p>
+            <div class="formula-box">
+                ∭<sub>V</sub> f(x,y,z) dV = ∭<sub>V</sub> f(r cosθ, r sinθ, z) r dz dr dθ
+            </div>
+
+            <p><strong>3. Spherical Coordinates:</strong> Ideal for spherical configurations. Where:
+            <br>x = ρ sin(φ) cos(θ), y = ρ sin(φ) sin(θ), z = ρ cos(φ), and <strong>dV = ρ² sin(φ) dρ dφ dθ</strong>.</p>
+        </div>
+
+        <div id="procedure" class="slide">
+            <h2>Procedure</h2>
+            <p>To evaluate a triple integral analytically or numerically through a virtual setup, follow these structured steps:</p>
+            <ol>
+                <li><strong>Identify the Limits:</strong> Sketch the 3D solid region and project it onto one of the coordinate planes (e.g., the xy-plane) to establish limits.</li>
+                <li><strong>Choose the Coordinate System:</strong> Determine if Cartesian, Cylindrical, or Spherical coordinates match the symmetry of the boundaries.</li>
+                <li><strong>Inner Integral:</strong> Integrate first with respect to <em>z</em> (from the bottom surface to the top surface).</li>
+                <li><strong>Middle Integral:</strong> Integrate the resulting expression with respect to <em>y</em> (from the lower curve boundary to the upper curve boundary).</li>
+                <li><strong>Outer Integral:</strong> Evaluate the final integration with respect to <em>x</em> between fixed constant numeric boundaries.</li>
+            </ol>
+        </div>
+
+        <div id="simulation" class="slide">
+            <h2>Simulation</h2>
+            <p>Interactively calculate the volume of a rectangular solid region by setting custom limit configurations for a sample function <strong>f(x,y,z) = 1</strong> (Evaluating Volume).</p>
+            
+            <div class="sim-container">
+                <h3>Interactive Box Integrator</h3>
+                <p style="font-size:14px; color:#666;">Formula: ∫<sub>0</sub><sup>X</sup> ∫<sub>0</sub><sup>Y</sup> ∫<sub>0</sub><sup>Z</sup> (1) dz dy dx</p>
+                <div class="sim-controls">
+                    <div class="control-group">
+                        <label>X Bound (Length):</label>
+                        <input type="number" id="simX" value="2" min="1">
+                    </div>
+                    <div class="control-group">
+                        <label>Y Bound (Width):</label>
+                        <input type="number" id="simY" value="3" min="1">
+                    </div>
+                    <div class="control-group">
+                        <label>Z Bound (Height):</label>
+                        <input type="number" id="simZ" value="4" min="1">
+                    </div>
+                </div>
+                <button class="sim-btn" onclick="runSimulation()">Evaluate Integral</button>
+                
+                <div class="sim-output" id="simResult">
+                    Click 'Evaluate Integral' to view computational steps.
+                </div>
+            </div>
+        </div>
+
+        <div id="observations" class="slide">
+            <h2>Observations</h2>
+            <p>Based on runtime iterations and changing standard boundary values, the behavior of multi-variable accumulation yields the following conclusions:</p>
+            <ul>
+                <li>The order of integration (e.g., <em>dz dy dx</em> vs <em>dx dy dz</em>) does not change the net value of the integral if boundaries are constant limits (Fubini's Theorem).</li>
+                <li>When converting to cylindrical or spherical coordinates, forgetting the operational scale factor (Jacobian components like <strong>r</strong> or <strong>ρ² sin(φ)</strong>) produces incorrect physical dimensions.</li>
+            </ul>
+        </div>
+
+        <div id="assignment" class="slide">
+            <h2>Assignment</h2>
+            <p>Test your understanding of triple integration concepts by selecting answers to the problems below:</p>
+            
+            <div style="margin-bottom: 20px;">
+                <p><strong>Q1. What does the integral ∭<sub>V</sub> 1 dV signify geometrically?</strong></p>
+                <div class="quiz-option"><input type="radio" name="q1" value="a"> A) Surface Area</div>
+                <div class="quiz-option"><input type="radio" name="q1" value="b"> B) Center of Mass</div>
+                <div class="quiz-option"><input type="radio" name="q1" value="c" id="correct1"> C) Net Volume of the closed region</div>
+            </div>
+
+            <div>
+                <p><strong>Q2. What element represents dV in a Cylindrical coordinate structure?</strong></p>
+                <div class="quiz-option"><input type="radio" name="q2" value="a" id="correct2"> A) r dz dr dθ</div>
+                <div class="quiz-option"><input type="radio" name="q2" value="b"> B) dz dr dθ</div>
+                <div class="quiz-option"><input type="radio" name="q2" value="c"> C) ρ² sin(φ) dρ dφ dθ</div>
+            </div>
+            <br>
+            <button class="sim-btn" onclick="checkAnswers()">Submit Answers</button>
+            <p id="quizScore" style="margin-top: 15px; font-weight: bold; color: #10b981;"></p>
+        </div>
+
+        <div id="references" class="slide">
+            <h2>References</h2>
+            <ul>
+                <li><strong>Thomas' Calculus</strong> (14th Edition) - Chapter 15: Multiple Integrals.</li>
+                <li><strong>Stewart Calculus</strong> - Section 15.6: Triple Integrals.</li>
+                <li>IIT Bombay Virtual Labs Framework Core Engineering Documentation.</li>
+                <li>MIT OpenCourseWare - Multivariable Calculus Integration Seminars.</li>
+            </ul>
+        </div>
+
+        <div id="feedback" class="slide">
+            <h2>Feedback</h2>
+            <p>Your inputs help us improve the system simulation pipeline.</p>
+            <form onsubmit="handleFeedback(event)">
+                <label style="font-weight: 600;">Rate your experience (1-5):</label>
+                <input type="number" min="1" max="5" value="5" style="padding:5px; margin-left:10px; width:50px;"><br><br>
+                <label style="font-weight: 600;">Comments & Observations:</label>
+                <textarea placeholder="Write your feedback here..."></textarea>
+                <br><br>
+                <button type="submit" class="sim-btn">Submit Feedback</button>
+            </form>
+        </div>
+
+    </main>
+
+    <script>
+        // Tab switching engine
+        function showSlide(slideId) {
+            // Hide all slides
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => slide.classList.remove('active'));
+
+            // Remove active classes from navigation links
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+
+            // Show targeted elements
+            document.getElementById(slideId).classList.add('active');
+            
+            // Highlight matching sidebar tab item
+            const clickedLink = Array.from(navItems).find(item => item.textContent.toLowerCase() === slideId);
+            if(clickedLink) clickedLink.classList.add('active');
+        }
+
+        // Live Math Computation Engine for Simulation
+        function runSimulation() {
+            const x = parseFloat(document.getElementById('simX').value) || 0;
+            const y = parseFloat(document.getElementById('simY').value) || 0;
+            const z = parseFloat(document.getElementById('simZ').value) || 0;
+
+            if(x <= 0 || y <= 0 || z <= 0) {
+                document.getElementById('simResult').innerHTML = "Error: Boundary limits must be greater than zero.";
+                document.getElementById('simResult').style.backgroundColor = "#fee2e2";
+                return;
+            }
+
+            // Perform inner integration step iterations
+            const step1 = z; 
+            const step2 = step1 * y;
+            const finalVolume = step2 * x;
+
+            document.getElementById('simResult').style.backgroundColor = "#ecfdf5";
+            document.getElementById('simResult').innerHTML = `
+                Execution Log:<br>
+                1. Step [dz]: Evaluation from [0 to ${z}] yields ${z}<br>
+                2. Step [dy]: Evaluation from [0 to ${y}] yields ${z} * ${y} = ${step2}<br>
+                3. Step [dx]: Evaluation from [0 to ${x}] yields ${step2} * ${x} = ${finalVolume}<br><br>
+                Calculated Solid Domain Volume = ${finalVolume} cubic units.
+            `;
+        }
+
+        // Grade Validation engine for Assignments
+        function checkAnswers() {
+            let score = 0;
+            if(document.getElementById('correct1').checked) score++;
+            if(document.getElementById('correct2').checked) score++;
+            
+            document.getElementById('quizScore').innerText = `You scored ${score}/2 items correctly.`;
+        }
+
+        // Action handler for feedback entry Form execution 
+        function handleFeedback(event) {
+            event.preventDefault();
+            alert("Thank you for your valuable response submission! Project MC_project values your feedback.");
+        }
+    </script>
+</body>
+</html>
